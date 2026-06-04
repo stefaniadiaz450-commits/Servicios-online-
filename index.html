@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Stefania · Manicura Profesional</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --rose:#f9a8c9;
+  --deep:#c2185b;
+  --blush:#fce4ec;
+  --petal:#f48fb1;
+  --dark:#3b0a25;
+  --white:#fff9fb;
+  --red:#e53935;
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--white);color:var(--dark);cursor:none;overflow-x:hidden;}
+
+/* CUSTOM CURSOR */
+#cursor{position:fixed;width:18px;height:18px;background:var(--deep);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s,background .2s;mix-blend-mode:multiply;}
+#cursor.big{transform:translate(-50%,-50%) scale(2.8);background:var(--petal);}
+
+/* FLOATING PETALS */
+.petal{position:fixed;pointer-events:none;z-index:0;opacity:.25;animation:floatPetal linear infinite;}
+@keyframes floatPetal{0%{transform:translateY(-60px) rotate(0deg);}100%{transform:translateY(110vh) rotate(360deg);}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:14px 32px;background:rgba(255,249,251,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(244,143,177,.3);}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--deep);letter-spacing:.06em;}
+.nav-brand span{color:var(--petal);}
+.nav-links{display:flex;gap:28px;}
+.nav-links a{text-decoration:none;font-size:.82rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--dark);transition:color .3s;}
+.nav-links a:hover{color:var(--deep);}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 60px;background:radial-gradient(ellipse at 30% 60%,#fce4ec 0%,#fff9fb 55%,#fce4ec 100%);position:relative;overflow:hidden;}
+.hero-badge{display:inline-block;background:var(--petal);color:#fff;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;padding:6px 20px;border-radius:50px;margin-bottom:22px;animation:fadeUp .8s ease both;}
+#hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,10vw,7rem);font-weight:600;line-height:1.0;color:var(--dark);animation:fadeUp .9s .1s ease both;}
+#hero h1 em{font-style:italic;color:var(--deep);}
+.hero-sub{margin-top:18px;font-size:1.05rem;font-weight:300;color:#9c4477;max-width:440px;line-height:1.7;animation:fadeUp 1s .2s ease both;}
+.hero-cta{margin-top:38px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;animation:fadeUp 1s .35s ease both;}
+.btn-primary{background:var(--deep);color:#fff;padding:16px 40px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.88rem;letter-spacing:.1em;transition:transform .2s,box-shadow .3s;box-shadow:0 8px 28px rgba(194,24,91,.35);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(194,24,91,.5);}
+.btn-ghost{border:2px solid var(--petal);color:var(--deep);padding:14px 36px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.88rem;letter-spacing:.1em;transition:all .2s;}
+.btn-ghost:hover{background:var(--petal);color:#fff;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* ANIMATED NAILS SVG */
+.nail-hero{margin-top:52px;animation:floatHand 4s ease-in-out infinite;}
+@keyframes floatHand{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+
+/* SECTION WRAPPER */
+.section{padding:90px 24px;max-width:1060px;margin:0 auto;}
+.sec-tag{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--petal);margin-bottom:10px;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:600;color:var(--dark);line-height:1.1;margin-bottom:20px;}
+.divider{width:50px;height:3px;background:linear-gradient(90deg,var(--petal),var(--deep));border-radius:4px;margin:0 0 36px;}
+
+/* SERVICIOS */
+#servicios{background:var(--blush);}
+.servicios-inner{max-width:1060px;margin:0 auto;padding:90px 24px;}
+.serv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:16px;}
+.serv-card{background:#fff;border-radius:20px;padding:36px 28px;text-align:center;border:1.5px solid rgba(244,143,177,.3);transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden;}
+.serv-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(249,168,201,.15),transparent);opacity:0;transition:opacity .3s;}
+.serv-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(194,24,91,.18);}
+.serv-card:hover::before{opacity:1;}
+.serv-icon{font-size:2.4rem;margin-bottom:14px;}
+.serv-card h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--deep);margin-bottom:8px;}
+.serv-card p{font-size:.88rem;line-height:1.65;color:#9c4477;opacity:.85;}
+.serv-price{display:inline-block;margin-top:14px;background:var(--blush);color:var(--deep);font-weight:700;font-size:.8rem;padding:5px 16px;border-radius:50px;}
+
+/* GALERÍA */
+#galeria{background:var(--white);}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:10px;}
+.nail-thumb{border-radius:18px;overflow:hidden;aspect-ratio:1;cursor:pointer;position:relative;transition:transform .3s,box-shadow .3s;}
+.nail-thumb:hover{transform:scale(1.05);box-shadow:0 12px 36px rgba(194,24,91,.3);}
+.nail-thumb svg,.nail-thumb canvas{width:100%;height:100%;display:block;}
+
+/* AGENDA */
+#agenda{background:linear-gradient(135deg,#fce4ec,#fdf6f9);}
+.agenda-inner{max-width:1060px;margin:0 auto;padding:90px 24px;}
+.agenda-box{background:#fff;border-radius:24px;padding:48px;box-shadow:0 20px 60px rgba(194,24,91,.12);border:1.5px solid rgba(244,143,177,.25);}
+.agenda-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:28px;}
+.form-group{display:flex;flex-direction:column;gap:8px;}
+.form-group.full{grid-column:1/-1;}
+label{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--deep);font-weight:700;}
+input,select{padding:14px 18px;border:1.5px solid rgba(244,143,177,.5);border-radius:12px;font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--dark);background:#fff9fb;outline:none;transition:border-color .3s,box-shadow .3s;}
+input:focus,select:focus{border-color:var(--deep);box-shadow:0 0 0 4px rgba(194,24,91,.1);}
+.slot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px;}
+.slot{padding:11px 6px;border:1.5px solid rgba(244,143,177,.5);border-radius:10px;text-align:center;font-size:.82rem;font-weight:600;color:var(--deep);cursor:pointer;transition:all .2s;background:#fff9fb;}
+.slot:hover,.slot.active{background:var(--deep);color:#fff;border-color:var(--deep);transform:scale(1.04);}
+.slot.taken{background:#f5f5f5;color:#bbb;cursor:not-allowed;border-color:#eee;}
+.btn-reservar{width:100%;margin-top:28px;padding:18px;background:linear-gradient(135deg,var(--petal),var(--deep));color:#fff;border:none;border-radius:14px;font-family:'Nunito',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.1em;cursor:pointer;transition:transform .2s,box-shadow .3s;box-shadow:0 10px 30px rgba(194,24,91,.35);}
+.btn-reservar:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(194,24,91,.5);}
+.toast{display:none;margin-top:20px;padding:16px 24px;background:#e8f5e9;border-left:4px solid #43a047;border-radius:10px;color:#2e7d32;font-weight:600;font-size:.95rem;}
+.toast.show{display:block;}
+
+/* WHATSAPP FLOAT */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:600;background:#25d366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(37,211,102,.5);text-decoration:none;animation:waPulse 2.5s ease-in-out infinite;}
+@keyframes waPulse{0%,100%{box-shadow:0 8px 28px rgba(37,211,102,.5);}50%{box-shadow:0 8px 48px rgba(37,211,102,.8),0 0 0 12px rgba(37,211,102,.12);}}
+.wa-float svg{width:30px;height:30px;fill:#fff;}
+
+/* FOOTER */
+footer{text-align:center;padding:50px 24px;background:var(--dark);color:rgba(255,255,255,.5);}
+footer .ft-name{font-family:'Cormorant Garamond',serif;font-size:2rem;color:#f48fb1;display:block;margin-bottom:8px;}
+footer p{font-size:.82rem;line-height:1.9;}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .agenda-grid{grid-template-columns:1fr;}
+  .slot-grid{grid-template-columns:repeat(3,1fr);}
+  .nav-links{display:none;}
+  .agenda-box{padding:28px 18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+
+<!-- FLOATING PETALS (JS-generated) -->
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Stef<span>ania</span> 🌹</div>
+  <div class="nav-links">
+    <a href="#servicios">Servicios</a>
+    <a href="#galeria">Galería</a>
+    <a href="#agenda">Turno</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">✨ Manicura Profesional</div>
+  <h1>Uñas que<br/><em>enamoran</em></h1>
+  <p class="hero-sub">Hola, soy <strong>Stefania</strong> 🩷 Transformo tus manos en una obra de arte. Diseños únicos, colores vibrantes y mucho amor en cada detalle.</p>
+  <div class="hero-cta">
+    <a href="#agenda" class="btn-primary">🗓 Reservar turno</a>
+    <a href="#galeria" class="btn-ghost">Ver diseños</a>
+  </div>
+
+  <!-- ANIMATED HAND SVG -->
+  <div class="nail-hero">
+    <svg width="320" height="220" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- PALM -->
+      <ellipse cx="160" cy="170" rx="90" ry="50" fill="#FDDBD0"/>
+      <!-- FINGERS -->
+      <!-- Thumb -->
+      <rect x="60" y="120" width="34" height="70" rx="17" fill="#FDDBD0"/>
+      <!-- Index -->
+      <rect x="100" y="80" width="34" height="100" rx="17" fill="#FDDBD0"/>
+      <!-- Middle -->
+      <rect x="140" y="68" width="34" height="112" rx="17" fill="#FDDBD0"/>
+      <!-- Ring -->
+      <rect x="180" y="78" width="34" height="102" rx="17" fill="#FDDBD0"/>
+      <!-- Pinky -->
+      <rect x="218" y="98" width="28" height="82" rx="14" fill="#FDDBD0"/>
+
+      <!-- NAIL - Thumb -->
+      <rect x="63" y="116" width="28" height="24" rx="10" fill="#e53935">
+        <animate attributeName="fill" values="#e53935;#c62828;#e53935" dur="2s" repeatCount="indefinite"/>
+      </rect>
+      <!-- NAIL - Index -->
+      <rect x="103" y="76" width="28" height="26" rx="10" fill="#e53935">
+        <animate attributeName="fill" values="#e53935;#c2185b;#e53935" dur="2.2s" repeatCount="indefinite"/>
+      </rect>
+      <!-- NAIL - Middle -->
+      <rect x="143" y="64" width="28" height="26" rx="10" fill="#e53935">
+        <animate attributeName="fill" values="#e53935;#ad1457;#e53935" dur="1.8s" repeatCount="indefinite"/>
+      </rect>
+      <!-- NAIL - Ring (with sparkle) -->
+      <rect x="183" y="74" width="28" height="26" rx="10" fill="#e53935">
+        <animate attributeName="fill" values="#e53935;#c62828;#e53935" dur="2.4s" repeatCount="indefinite"/>
+      </rect>
+      <!-- NAIL - Pinky -->
+      <rect x="221" y="95" width="22" height="22" rx="8" fill="#e53935">
+        <animate attributeName="fill" values="#e53935;#b71c1c;#e53935" dur="2.6s" repeatCount="indefinite"/>
+      </rect>
+
+      <!-- NAIL SHINE overlays -->
+      <ellipse cx="74" cy="121" rx="5" ry="3" fill="rgba(255,255,255,0.5)" transform="rotate(-10 74 121)"/>
+      <ellipse cx="114" cy="80" rx="5" ry="3" fill="rgba(255,255,255,0.5)" transform="rotate(-10 114 80)"/>
+      <ellipse cx="154" cy="68" rx="5" ry="3" fill="rgba(255,255,255,0.5)" transform="rotate(-10 154 68)"/>
+      <ellipse cx="194" cy="78" rx="5" ry="3" fill="rgba(255,255,255,0.5)" transform="rotate(-10 194 78)"/>
+      <ellipse cx="229" cy="99" rx="4" ry="2.5" fill="rgba(255,255,255,0.5)" transform="rotate(-10 229 99)"/>
+
+      <!-- SPARKLES -->
+      <g opacity="0.9">
+        <text x="240" y="60" font-size="18" fill="#f48fb1">✨</text>
+        <text x="50" y="100" font-size="14" fill="#f48fb1">🌹</text>
+        <text x="270" y="140" font-size="14" fill="#f9a8c9">💅</text>
+        <text x="30" y="160" font-size="12" fill="#c2185b">🩷</text>
+      </g>
+
+      <!-- ANIMATED SPARKLE DOTS -->
+      <circle cx="255" cy="80" r="4" fill="#f48fb1" opacity="0.8">
+        <animate attributeName="r" values="4;7;4" dur="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0.2;0.8" dur="1.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="80" cy="70" r="3" fill="#c2185b" opacity="0.7">
+        <animate attributeName="r" values="3;6;3" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;0.1;0.7" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="290" cy="110" r="3.5" fill="#f9a8c9" opacity="0.8">
+        <animate attributeName="r" values="3.5;6;3.5" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0.2;0.8" dur="2s" repeatCount="indefinite"/>
+      </circle>
+    </svg>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="servicios-inner">
+    <p class="sec-tag">Lo que ofrezco</p>
+    <h2 class="sec-title">Mis Servicios 💅</h2>
+    <div class="divider"></div>
+    <div class="serv-grid">
+      <div class="serv-card">
+        <div class="serv-icon">💅</div>
+        <h3>Manicura Clásica</h3>
+        <p>Limado, cutícula, hidratación y esmalte tradicional en el color que elijas.</p>
+        <span class="serv-price">⏱ 45 min</span>
+      </div>
+      <div class="serv-card">
+        <div class="serv-icon">✨</div>
+        <h3>Semipermanente</h3>
+        <p>Mayor duración y acabado impecable. Brillo y resistencia por semanas.</p>
+        <span class="serv-price">⏱ 60 min</span>
+      </div>
+      <div class="serv-card">
+        <div class="serv-icon">🌸</div>
+        <h3>Uñas en Gel</h3>
+        <p>Extensiones o refuerzo en gel para uñas más largas, fuertes y perfectas.</p>
+        <span class="serv-price">⏱ 90 min</span>
+      </div>
+      <div class="serv-card">
+        <div class="serv-icon">🎨</div>
+        <h3>Nail Art</h3>
+        <p>Diseños únicos: flores, degradados, piedras, français y mucho más. Personalizados para vos.</p>
+        <span class="serv-price">⏱ 90–120 min</span>
+      </div>
+      <div class="serv-card">
+        <div class="serv-icon">🩷</div>
+        <h3>Pedicura Spa</h3>
+        <p>Exfoliación, hidratación profunda y esmaltado. Mimos para tus pies.</p>
+        <span class="serv-price">⏱ 60 min</span>
+      </div>
+      <div class="serv-card">
+        <div class="serv-icon">🌹</div>
+        <h3>Pack Completo</h3>
+        <p>Manicura + pedicura con diseño incluido. Ideal para novias y eventos especiales.</p>
+        <span class="serv-price">⏱ 2.5 hs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria" style="background:var(--white);padding:90px 0;">
+  <div class="section">
+    <p class="sec-tag">Inspiración</p>
+    <h2 class="sec-title">Galería de Diseños 🌸</h2>
+    <div class="divider"></div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section id="agenda" style="background:linear-gradient(135deg,#fce4ec,#fdf6f9);padding:0;">
+  <div class="agenda-inner">
+    <p class="sec-tag">Reservas</p>
+    <h2 class="sec-title">Sacá tu Turno 🗓</h2>
+    <div class="divider"></div>
+    <div class="agenda-box">
+      <p style="color:#9c4477;font-size:.95rem;line-height:1.7;margin-bottom:4px;">
+        Atención: <strong>Lunes a Sábado</strong> · Mañana: 8:00 a 12:00 hs · Tarde: 16:00 a 20:00 hs
+      </p>
+      <div class="agenda-grid">
+        <div class="form-group">
+          <label for="fnombre">Nombre</label>
+          <input type="text" id="fnombre" placeholder="Tu nombre"/>
+        </div>
+        <div class="form-group">
+          <label for="ftel">WhatsApp</label>
+          <input type="tel" id="ftel" placeholder="Tu número"/>
+        </div>
+        <div class="form-group">
+          <label for="fservicio">Servicio</label>
+          <select id="fservicio">
+            <option value="">— Elegí un servicio —</option>
+            <option>Manicura Clásica</option>
+            <option>Semipermanente</option>
+            <option>Uñas en Gel</option>
+            <option>Nail Art</option>
+            <option>Pedicura Spa</option>
+            <option>Pack Completo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ffecha">Fecha</label>
+          <input type="date" id="ffecha"/>
+        </div>
+        <div class="form-group full">
+          <label>Horario disponible</label>
+          <div style="margin-bottom:10px;font-size:.78rem;color:#c2185b;font-weight:700;letter-spacing:.1em;">🌅 MAÑANA (8:00–12:00)</div>
+          <div class="slot-grid" id="slotsManana"></div>
+          <div style="margin:16px 0 10px;font-size:.78rem;color:#c2185b;font-weight:700;letter-spacing:.1em;">🌆 TARDE (16:00–20:00)</div>
+          <div class="slot-grid" id="slotsTarde"></div>
+        </div>
+      </div>
+      <input type="hidden" id="fhorario"/>
+      <button class="btn-reservar" onclick="reservar()">🩷 Confirmar Turno</button>
+      <div class="toast" id="toastOk">✅ ¡Turno reservado! Te contactaremos por WhatsApp para confirmarlo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO / SALUDO -->
+<section id="contacto" style="padding:90px 24px;max-width:700px;margin:0 auto;text-align:center;">
+  <p class="sec-tag">Hola!</p>
+  <h2 class="sec-title">Soy <em style="font-style:italic;color:var(--deep);">Stefania</em> 🩷</h2>
+  <div class="divider" style="margin:0 auto 28px;"></div>
+  <p style="font-size:1.05rem;line-height:1.85;color:#9c4477;margin-bottom:32px;">
+    Me apasiona hacer que cada clienta se sienta especial y hermosa. 
+    Cada detalle importa: desde el diseño hasta el color perfecto para vos.<br/>
+    <strong>¡Gracias por confiar en mis manos! 🌹</strong>
+  </p>
+  <a href="https://wa.me/543704072955?text=Hola%20Stefania!%20Quisiera%20hacer%20una%20consulta%20%F0%9F%A9%B7"
+     target="_blank" rel="noopener"
+     style="display:inline-flex;align-items:center;gap:12px;background:#25d366;color:#fff;text-decoration:none;padding:18px 44px;border-radius:50px;font-weight:700;font-size:.92rem;letter-spacing:.1em;box-shadow:0 8px 28px rgba(37,211,102,.4);transition:transform .2s,box-shadow .3s;"
+     onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 16px 44px rgba(37,211,102,.55)'"
+     onmouseout="this.style.transform='';this.style.boxShadow='0 8px 28px rgba(37,211,102,.4)'">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp · Consultas
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="ft-name">Stefania 🩷</span>
+  <p>Manicura Profesional · Con amor en cada detalle 🌹</p>
+  <p style="margin-top:8px;">WhatsApp: <a href="https://wa.me/543704072955" style="color:var(--petal);text-decoration:none;">370 407-2955</a></p>
+  <p style="margin-top:12px;font-size:.75rem;">© 2025 Stefania Manicura · Hecho con 🩷</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/543704072955?text=Hola%20Stefania!%20Quisiera%20hacer%20una%20consulta%20%F0%9F%A9%B7" target="_blank" rel="noopener" title="Consultá por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+/* ── CUSTOM CURSOR ── */
+const cur = document.getElementById('cursor');
+document.addEventListener('mousemove', e => { cur.style.left = e.clientX+'px'; cur.style.top = e.clientY+'px'; });
+document.querySelectorAll('a,button,.serv-card,.slot,.nail-thumb').forEach(el => {
+  el.addEventListener('mouseenter', () => cur.classList.add('big'));
+  el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+});
+
+/* ── FLOATING PETALS ── */
+const petalEmojis = ['🌸','🩷','🌹','✨','💅','🌷'];
+for(let i=0;i<14;i++){
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+  p.style.cssText = `left:${Math.random()*100}vw;font-size:${12+Math.random()*18}px;animation-duration:${8+Math.random()*14}s;animation-delay:-${Math.random()*14}s;`;
+  document.body.appendChild(p);
+}
+
+/* ── GALLERY (SVG nail art thumbnails) ── */
+const designs = [
+  {bg:'#f48fb1',acc:'#c2185b',label:'Rosa Clásico',dec:'✦'},
+  {bg:'#e53935',acc:'#b71c1c',label:'Rojo Pasión',dec:'🌹'},
+  {bg:'#f9a8c9',acc:'#e91e8c',label:'Baby Pink',dec:'🩷'},
+  {bg:'#f06292',acc:'#880e4f',label:'Fucsia',dec:'✿'},
+  {bg:'#ad1457',acc:'#f48fb1',label:'Burdeos',dec:'♡'},
+  {bg:'#fce4ec',acc:'#f48fb1',label:'Français Rosa',dec:'◇'},
+  {bg:'#c2185b',acc:'#fce4ec',label:'Glitter Pink',dec:'★'},
+  {bg:'#f8bbd0',acc:'#c2185b',label:'Ombré',dec:'❋'},
+  {bg:'#e91e8c',acc:'#fff',label:'Neon Pink',dec:'✸'},
+];
+const grid = document.getElementById('galleryGrid');
+designs.forEach(d => {
+  const wrap = document.createElement('div');
+  wrap.className = 'nail-thumb';
+  wrap.title = d.label;
+  wrap.innerHTML = `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+    <rect width="160" height="160" fill="${d.bg}"/>
+    <!-- hand bg -->
+    <ellipse cx="80" cy="120" rx="55" ry="32" fill="#FDDBD0"/>
+    <!-- 3 fingers -->
+    <rect x="48" y="55" width="22" height="72" rx="11" fill="#FDDBD0"/>
+    <rect x="74" y="44" width="22" height="83" rx="11" fill="#FDDBD0"/>
+    <rect x="100" y="52" width="22" height="75" rx="11" fill="#FDDBD0"/>
+    <!-- nails -->
+    <rect x="51" y="51" width="16" height="18" rx="7" fill="${d.acc}"/>
+    <rect x="77" y="40" width="16" height="18" rx="7" fill="${d.acc}"/>
+    <rect x="103" y="48" width="16" height="18" rx="7" fill="${d.acc}"/>
+    <!-- shine -->
+    <ellipse cx="57" cy="55" rx="3" ry="2" fill="rgba(255,255,255,0.5)" transform="rotate(-10 57 55)"/>
+    <ellipse cx="83" cy="44" rx="3" ry="2" fill="rgba(255,255,255,0.5)" transform="rotate(-10 83 44)"/>
+    <ellipse cx="109" cy="52" rx="3" ry="2" fill="rgba(255,255,255,0.5)" transform="rotate(-10 109 52)"/>
+    <!-- deco -->
+    <text x="76" y="150" text-anchor="middle" font-size="11" fill="rgba(255,255,255,0.85)" font-family="sans-serif">${d.label}</text>
+    <text x="130" y="30" font-size="20" fill="rgba(255,255,255,0.6)">${d.dec}</text>
+  </svg>`;
+  grid.appendChild(wrap);
+});
+
+/* ── TIME SLOTS ── */
+const slotsM = ['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30'];
+const slotsT = ['16:00','16:30','17:00','17:30','18:00','18:30','19:00','19:30'];
+let selSlot = '';
+
+function renderSlots(){
+  const booked = JSON.parse(localStorage.getItem('stef_turnos')||'{}');
+  const fecha = document.getElementById('ffecha').value;
+  ['slotsManana','slotsTarde'].forEach((id,idx) => {
+    const arr = idx===0?slotsM:slotsT;
+    const cont = document.getElementById(id);
+    cont.innerHTML='';
+    arr.forEach(h => {
+      const key = fecha+'_'+h;
+      const d = document.createElement('div');
+      d.className = 'slot'+(booked[key]?' taken':selSlot===h?' active':'');
+      d.textContent = h;
+      if(!booked[key]) d.onclick = () => {
+        selSlot = h;
+        document.getElementById('fhorario').value = h;
+        renderSlots();
+      };
+      cont.appendChild(d);
+    });
+  });
+}
+
+document.getElementById('ffecha').addEventListener('change', renderSlots);
+// set min date = today
+const td = new Date(); td.setHours(0,0,0,0);
+const pad = n=>String(n).padStart(2,'0');
+document.getElementById('ffecha').min = `${td.getFullYear()}-${pad(td.getMonth()+1)}-${pad(td.getDate())}`;
+renderSlots();
+
+function reservar(){
+  const nombre = document.getElementById('fnombre').value.trim();
+  const tel    = document.getElementById('ftel').value.trim();
+  const serv   = document.getElementById('fservicio').value;
+  const fecha  = document.getElementById('ffecha').value;
+  const hora   = document.getElementById('fhorario').value;
+  if(!nombre||!tel||!serv||!fecha||!hora){ alert('Por favor completá todos los campos y elegí un horario 🩷'); return; }
+  const booked = JSON.parse(localStorage.getItem('stef_turnos')||'{}');
+  booked[fecha+'_'+hora] = {nombre,tel,serv};
+  localStorage.setItem('stef_turnos', JSON.stringify(booked));
+  // Send via WhatsApp
+  const msg = `🩷 *Nueva reserva - Stefania Manicura*\n\n👤 *Nombre:* ${nombre}\n📱 *WhatsApp:* ${tel}\n💅 *Servicio:* ${serv}\n📅 *Fecha:* ${fecha}\n🕐 *Horario:* ${hora} hs\n\n¡Gracias por reservar!`;
+  window.open(`https://wa.me/543704072955?text=${encodeURIComponent(msg)}`, '_blank');
+  document.getElementById('toastOk').classList.add('show');
+  selSlot=''; renderSlots();
+  ['fnombre','ftel','ffecha'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('fservicio').value='';
+  document.getElementById('fhorario').value='';
+  setTimeout(()=>document.getElementById('toastOk').classList.remove('show'),5000);
+}
+
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.style.cssText+='opacity:1;transform:translateY(0);'; });
+},{threshold:.12});
+document.querySelectorAll('.serv-card,.nail-thumb,.agenda-box').forEach(el=>{
+  el.style.cssText+='opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
